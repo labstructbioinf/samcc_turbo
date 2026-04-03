@@ -1,5 +1,5 @@
 ### socketClass definition ###
-
+import os
 import numpy as np
 from .helper_functions import detect_helices_orientation
 from .searchLayerClass import helixAxisBundleClass
@@ -33,7 +33,9 @@ class socket_class():
 
 		self.socket_data = socket_data
 		self.pdb_filename = pdb_filename
-
+		if not os.path.isfile(self.pdb_filename):
+			raise FileNotFoundError(f"provided pdb file is missing:{self.pdb_filename} ")
+		
 	def get_bundles(self, res_num_layer_detection=5, distance_threshold='auto', search_layer_setting_num=9):
 		"""Given a SOCKET raw data calculates a proper bundle(s) in which all
 		helices are of the same length and residues are arrranged in layers.
@@ -104,7 +106,7 @@ class socket_class():
 						(note that these chains may have different lengths)
 			"""
 
-			parser=PDBParser(QUIET=True)
+			parser=PDBParser(QUIET=False)
 			structure=parser.get_structure('temp', pdb_filename)
 
 			chains = []

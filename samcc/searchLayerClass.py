@@ -89,7 +89,7 @@ class helixAxisBundleClass():
 
 		helix_axis_convert = []
 		for helix_axis in self.helix_axis_all:
-			helix_axis_convert.append([ [ c for c in p.coords ] for p in helix_axis.axis_points if (p.distance_flag and p.coords != []) ])
+			helix_axis_convert.append([ [ c for c in p.coords ] for p in helix_axis.axis_points if (p.distance_flag and len(p.coords) != 0) ])
 
 		return helix_axis_convert
 
@@ -314,7 +314,8 @@ class helixAxisBundleClass():
 		for h1_idx, helix_axis1 in enumerate(self.helix_axis_all):
 			for point1 in helix_axis1.axis_points:
 				# if edge (first or last on helix) flag as False
-				if point1.coords == []:
+				# changed from point1.coords == [] depending on python env this may crash
+				if len(point1.coords) == 0:
 					point1.distance_flag = False
 					continue
 				point_stat = []
